@@ -35,3 +35,22 @@ Class that abstracts the BBGame114 LED matrix as a display, with methods/functio
 | `MakeBit` | `void MakeBit(byte y)` <br> Returns a byte value with a single bit set at the position corresponding to y coordinate `y`. This method is used by `class Laser` of the Space Invaders game to create a bit mask for collision detection between the pixels of the firing laser and of the advancing aliens. |
 static byte MakeBit(byte y)
 | `SetSlowdown` | `void SetSlowdown(byte factor)` <br> Sets a factor by which to slow down the multiplexing of the LED matrix rows. By default, the LED matrix row multiplexing runs at its maximum rate. If `factor` is set to `2`, then it is slowed down by a factor of 2, and so on. This is useful for demonstration purposes. |
+
+# Class Buttons
+
+Class that simplifies the use of the pushbuttons on the BBGame114 board. 
+
+## Public Constants
+
+| Constant | Description |
+| --- | --- |
+| `BTN1` | Constant to indicate button on left side of BBGame114 board. |
+| `BTN1` | Constant to indicate bottom button on right side of BBGame114 board. |
+| `BTN3` | Constant to indicate top button on right side of BBGame114 board. |
+
+## Public Methods
+
+| Method | Description |
+| --- | --- |
+| `Setup` | `void Setup()` | Initializes a Buttons object. This method must be called first. Internally, this method calls the Arduino `pinMode(...,INPUT)` function for three button input pins. |
+| `BtnPressed` | `bool BtnPressed(byte i)` <br> Returns `true` if button `i` is being pressed down. Internally, the the state of the pressed buttons is saved, and a value of `true` will be returned only once for each button press, and `false` will be returned subsequently a the button is released. |
