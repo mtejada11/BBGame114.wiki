@@ -9,17 +9,16 @@ Class that abstracts the BBGame114 LED matrix as a display, with methods/functio
 
 | Method | Description |
 | --- | --- |
-| `Setup` | `void Setup(byte numCols, byte numRows)` <br> Initializes a class Display variable object so that it can be used. This method must be called first before any others are called. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for all row and column control lines of the LED matrix. |
+| `Setup` | `void Setup(byte numCols, byte numRows)` <br> Initializes a Display object. This method must be called first. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for all row and column control lines of the LED matrix. |
 | `Clear` | `void Clear()` <br> Clears the LED matrix by turning off all LEDs. |
+| `SetPixel` | `byte SetPixel(byte x, byte y, byte c = 1)` <br> Turns LED at position `(x,y)` on or off. If `c` is omitted as in `SetPixel(x,y)`, the LED is turned on. To turn an LED off, use `SetPixel(x,y,0)`. Return value is the value the display buffer byte after change. |
+| `vLine` | `void vLine(byte x, byte y1 = 255, byte y2 = 255)` <br> Turns LED on in a vertical line at horizontal position `x`. If `c` is omitted as in `vLine(x)`, the entire column of LEDs is turned on. |
 
-`byte SetPixel(byte x, byte y, byte c = 1)`
-
-void SetByte(byte x, byte bits);
-void vLine(byte x, byte y1 = 255, byte y2 = 255)
 void hLine(byte y, byte x1 = 255, byte x2 = 255)
 void hShift(byte dir = 0, bool wrap = false)
 void vShift(byte dir = 0, bool wrap = false)
 byte numCols
 byte numRows
+void SetByte(byte x, byte bits);
 static byte MakeBit(byte y)
 void SetSlowdown(byte factor)
