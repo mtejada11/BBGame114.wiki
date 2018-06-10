@@ -44,9 +44,9 @@ Class that simplifies the use of the pushbuttons on the BBGame114 board.
 
 | Constant | Description |
 | --- | --- |
-| `BTN1` | Constant to indicate button on left side of BBGame114 board. |
-| `BTN1` | Constant to indicate bottom button on right side of BBGame114 board. |
-| `BTN3` | Constant to indicate top button on right side of BBGame114 board. |
+| `BTN1` | Button on left side of BBGame114 board. |
+| `BTN1` | Button on bottom right side of BBGame114 board. |
+| `BTN3` | Button on top right side of BBGame114 board. |
 
 ## Public Methods
 
