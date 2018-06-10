@@ -4,7 +4,8 @@ To use the this library in an Arduino .ino sketch, add the following line at the
 
 This library contains the following classes and definitions:
 
-`class Display`
+# Display Class
+
 Class that abstracts the BBGame114 LED matrix as a display, with methods/functions to Clear the display, draw pixels, draw horizontal or vertical lines and draw text.
 
 | Method | Description |
