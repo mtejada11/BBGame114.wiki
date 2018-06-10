@@ -7,11 +7,14 @@ This library contains the following classes and definitions:
 `class Display`
 Class that abstracts the BBGame114 LED matrix as a display, with methods/functions to Clear the display, draw pixels, draw horizontal or vertical lines and draw text.
 
-`void Setup(byte numCols, byte numRows)`
-Initializes a class Display variable object so that it can be used. This method must be called first before any others are called. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for all row and column control lines of the LED matrix.
-  
-`void Clear()`
-Clears the LED matrix by turning off all LEDs.
+| Method | Description |
+| --- | --- |
+
+| `void Setup(byte numCols, byte numRows)` | 
+Initializes a class Display variable object so that it can be used. This method must be called first before any others are called. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for all row and column control lines of the LED matrix. |
+
+| `void Clear()` | 
+Clears the LED matrix by turning off all LEDs. |
 
 `byte SetPixel(byte x, byte y, byte c = 1)`
 
