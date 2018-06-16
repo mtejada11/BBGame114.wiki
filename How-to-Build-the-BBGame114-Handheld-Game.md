@@ -1,4 +1,7 @@
 1. Cut, bend and insert wires for LED matrix
+![Build step 2: Insert wires for LED matrix](https://github.com/mtejada11/BBGame114/raw/doc/Build/BBGame114%20build%202.png)
+![Build step 2: Insert wires for LED matrix (animation)](https://github.com/mtejada11/BBGame114/raw/doc/Build/BBGame114%20build%202.gif)
+
 2. Cut, bend and insert LEDs
 3. Insert ground return resistors and transistors
 4. Cut, bend and insert wires for transistor control
