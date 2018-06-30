@@ -1,8 +1,17 @@
+The BBGame114Lib library is an Arduino library that allows the BBGame114 device to be programmed with higher level methods/functions than the Arduino digitalWrite and digitalRead functions. This library includes functionality to clear the display, light up pixels, draw lines, draw text and scroll the display. The library also includes functionality to use the buttons and piezoelectric speaker.
+
 To use the this library in an Arduino .ino sketch, add the following line at the top of the sketch:
 
 `#include "BBGame114.h"`
 
 This library contains the following classes and definitions:
+
+# Installation in Arduino IDE
+
+To install this library in the Arduino IDE:
+1. Download [BBGame114Lib.zip](https://github.com/mtejada11/BBGame114/blob/master/Lib/BBGame114Lib.zip?raw=true) from this repository
+2. In Arduino IDE, go to **Sketch**  >  **Include Library**  >  **Add .ZIP Library...**
+3. Find downloaded file and press OK
 
 # Class Display
 
