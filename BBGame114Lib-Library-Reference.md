@@ -32,8 +32,7 @@ Class that abstracts the BBGame114 LED matrix as a display, with methods/functio
 | Method | Description |
 | --- | --- |
 | `SetByte` | `void SetByte(byte x, byte bits)` <br> Sets a full byte of bit values in `bits` at column `x` of the LED matrix. This method is used by `class TextDisplay` to copy the 3x4 dot-matrix font patterns to the LED matrix. |
-| `MakeBit` | `void MakeBit(byte y)` <br> Returns a byte value with a single bit set at the position corresponding to y coordinate `y`. This method is used by `class Laser` of the Space Invaders game to create a bit mask for collision detection between the pixels of the firing laser and of the advancing aliens. |
-static byte MakeBit(byte y)
+| `MakeBit` | `static byte MakeBit(byte y)` <br> Returns a byte value with a single bit set at the position corresponding to y coordinate `y`. This method is used by `class Laser` of the Space Invaders game to create a bit mask for collision detection between the pixels of the firing laser and of the advancing aliens. |
 | `SetSlowdown` | `void SetSlowdown(byte factor)` <br> Sets a factor by which to slow down the multiplexing of the LED matrix rows. By default, the LED matrix row multiplexing runs at its maximum rate. If `factor` is set to `2`, then it is slowed down by a factor of 2, and so on. This is useful for demonstration purposes. |
 
 # Class Buttons
