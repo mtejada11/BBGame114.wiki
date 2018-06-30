@@ -51,5 +51,5 @@ Class that simplifies the use of the pushbuttons on the BBGame114 board.
 
 | Method | Description |
 | --- | --- |
-| `Setup` | `void Setup()` | Initializes a Buttons object. This method must be called first. Internally, this method calls the Arduino `pinMode(...,INPUT)` function for three button input pins. |
+| `Setup` | `void Setup()` <br> Initializes a Buttons object. This method must be called first. Internally, this method calls the Arduino `pinMode(...,INPUT)` function for three button input pins. |
 | `BtnPressed` | `bool BtnPressed(byte i)` <br> Returns `true` if button `i` is being pressed down. Internally, the state of the pressed buttons is saved, and a value of `true` will be returned only once for each button press. A value of `false` will be returned subsequently until a button is released. |
