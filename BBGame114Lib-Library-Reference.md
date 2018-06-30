@@ -46,7 +46,7 @@ Class to write text characters to the LED matrix, with methods/functions to disp
 | Constructor | `TextDisplay(Display& display)` <br> Constructor that creates and initializes a `TextDisplay` object. The argument `display` is used to pass in a `Display` object through which the text will be drawn. |
 | `DisplayText` | `void DisplayText(String s, int pos = 0)` <br> This method/function displays the text string `s` on the LED matrix starting at column position `pos`. |
 | `DisplayTextCentered` | `void DisplayTextCentered(String s)` <br> This method/function displays the text string `s` on the LED matrix. The text is centered on the LED matrix. |
-| `ScrollText` | `void ScrollText(String s, int counter)` <br> This method/function displays the text string `s` on the LED matrix as a scrolling text display. This method/function should be called repeatedly while incrementing the value of `counter` to scroll the text. When the value of `counter` is 0, the text will be just outside the right edge of the LED matrix. |
+| `ScrollText` | `void ScrollText(String s, int counter)` <br> This method/function displays the text string `s` on the LED matrix as a scrolling text display. This method/function should be called repeatedly while incrementing the value of `counter` to scroll the text. When the value of `counter` is 0, the text will be just outside the right edge of the LED matrix. Incrementing `counter` by 1 scrolls the display by 1 pixel. |
 | `GetWidth` | `int GetWidth(String s)` <br> Returns the width of the text string `s` in pixels. |
 | `GetScrollWidth` | `int GetScrollWidth(String s)` <br> Returns the total width in pixels the required for stepping the scrolling text string of text string `s` when using `ScrollText`. |
 
