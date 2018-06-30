@@ -6,13 +6,13 @@ This library contains the following classes and definitions:
 
 # Class Display
 
-Class that abstracts the BBGame114 LED matrix as a display, with methods/functions to Clear the display, draw pixels, draw horizontal or vertical lines and draw text.
+Class that abstracts the BBGame114 LED matrix as a display, with methods/functions to clear the display, draw pixels, draw horizontal or vertical lines and draw text.
 
 ## Public Methods
 
 | Method | Description |
 | --- | --- |
-| `Setup` | `void Setup(byte numCols, byte numRows)` <br> Initializes a Display object. This method must be called first. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for all row and column control lines of the LED matrix. Arduino pins D8, D9, D11, D12 are used to enable the LED matrix rows, and pins D2, D3, D4, D5, D6, D7, A5, A4, A3, A2, A1 are used to drive the LED matrix columns. |
+| `Setup` | `void Setup(byte numCols, byte numRows)` <br> Initializes a `Display` object. This method must be called first. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for all row and column control lines of the LED matrix. Arduino pins D8, D9, D11, D12 are used to enable the LED matrix rows, and pins D2, D3, D4, D5, D6, D7, A5, A4, A3, A2, A1 are used to drive the LED matrix columns. |
 | `Clear` | `void Clear()` <br> Clears the LED matrix by turning off all LEDs. |
 | `SetPixel` | `byte SetPixel(byte x, byte y, byte c = 1)` <br> Turns LED at position `(x,y)` on or off. If `c` is omitted as in `SetPixel(x,y)`, the LED is turned on. To turn an LED off, use `SetPixel(x,y,0)`. Return value is the value the display buffer byte after change. |
 | `hLine` | `void hLine(byte y, byte x1 = 255, byte x2 = 255)` <br> Turns LEDs on in a horizontal line at vertical position `y`. If `x1` and `x2` are omitted as in `hLine(y)`, the entire row of LEDs is turned on. Parameter `x1` indicates starting *x* coordinate, and parameter `x2` indicates ending *x* coordinate. For `x1` and `xy2`, value `255` indicates absent value. |
@@ -51,7 +51,7 @@ Class that simplifies the use of the pushbuttons on the BBGame114 board.
 
 | Method | Description |
 | --- | --- |
-| `Setup` | `void Setup()` <br> Initializes a Buttons object. This method must be called first. Internally, this method calls the Arduino `pinMode(...,INPUT)` function for three button input pins. Arduino pins A0, A7, A6 are used for button input. |
+| `Setup` | `void Setup()` <br> Initializes a `Buttons` object. This method/function must be called first. Internally, this method calls the Arduino `pinMode(...,INPUT)` function for three button input pins. Arduino pins A0, A7, A6 are used for button input. |
 | `BtnPressed` | `bool BtnPressed(byte i)` <br> Returns `true` if button `i` is being pressed down. Internally, the state of the pressed buttons is saved, and a value of `true` will be returned only once for each button press. A value of `false` will be returned subsequently until a button is released. |
 
 # Class Sound
@@ -62,6 +62,21 @@ Class to generate sound tones through the piezoelectric speaker on the BBGame114
 
 | Method | Description |
 | --- | --- |
-| `Setup` | `void Setup()` <br> Initializes a Sound object. This method must be called first. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for the pin driving the speaker. Arduino pin D10, which has PWM capability, used to drive the speaker. |
-| `StartSound` | `void StartSound(byte tone, byte duration, bool noisy = false)` <br> This method starts a sound with the PWM output driven at value `tone` and for the number of updates given by `duration`. The flag `noisy` is set to add a small interruption of the PWM output on every other update. |
-| `Update` | `void Update()` <br> This method must be called regularly so that the class can function. |
+| `Setup` | `void Setup()` <br> Initializes a `Sound` object. This method/function must be called first. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for the pin driving the speaker. Arduino pin D10, which has PWM capability, is used to drive the speaker. |
+| `StartSound` | `void StartSound(byte tone, byte duration, bool noisy = false)` <br> This method/function starts a sound with the PWM output driven at value `tone` and for the number of updates given by `duration`. The flag `noisy` can be set to add a small interruption of the PWM output on every other update. |
+| `Update` | `void Update()` <br> This method/function must be called regularly so that the class can function. |
+
+# Class TextDisplay
+
+Class to write text characters to the LED matrix, with methods/functions to display static or scrolling text.
+
+## Public Methods
+
+| Method | Description |
+| --- | --- |
+| Constructor | `TextDisplay(Display& display)` <br> Constructor that creates and initializes a `TextDisplay` object. The argument `display` is used to pass in a `Display` object through which the text will be drawn. |
+| `DisplayText` | `void DisplayText(String s, int pos = 0)` <br> This method/function displays the text string `s` on the LED matrix starting at column position `pos`. |
+| `DisplayTextCentered` | `void DisplayTextCentered(String s)` <br> This method/function displays the text string `s` on the LED matrix. The text is centered on the LED matrix. |
+| `ScrollText` | `void ScrollText(String s, int counter)` <br> This method/function displays the text string `s` on the LED matrix as a scrolling text display. This method/function should be called repeatedly while incrementing the value of `counter` to scroll the text. When the value of `counter` is 0, the text will be just outside the right edge of the LED matrix. |
+| `GetWidth` | `int GetWidth(String s)` <br> Returns the width of the text string `s` in pixels. |
+| `GetScrollWidth` | `int GetScrollWidth(String s)` <br> Returns the total width in pixels the required for stepping the scrolling text string of text string `s` when using `ScrollText`. |
