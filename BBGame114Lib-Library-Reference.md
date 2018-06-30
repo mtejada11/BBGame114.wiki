@@ -35,6 +35,21 @@ Class that abstracts the BBGame114 LED matrix as a display, with methods/functio
 | `MakeBit` | `static byte MakeBit(byte y)` <br> Returns a byte value with a single bit set at the position corresponding to y coordinate `y`. This method is used by `class Laser` of the Space Invaders game to create a bit mask for collision detection between the pixels of the firing laser and of the advancing aliens. |
 | `SetSlowdown` | `void SetSlowdown(byte factor)` <br> Sets a factor by which to slow down the multiplexing of the LED matrix rows. By default, the LED matrix row multiplexing runs at its maximum rate. If `factor` is set to `2`, then it is slowed down by a factor of 2, and so on. This is useful for demonstration purposes. |
 
+# Class TextDisplay
+
+Class to write text characters to the LED matrix, with methods/functions to display static or scrolling text.
+
+## Public Methods
+
+| Method | Description |
+| --- | --- |
+| Constructor | `TextDisplay(Display& display)` <br> Constructor that creates and initializes a `TextDisplay` object. The argument `display` is used to pass in a `Display` object through which the text will be drawn. |
+| `DisplayText` | `void DisplayText(String s, int pos = 0)` <br> This method/function displays the text string `s` on the LED matrix starting at column position `pos`. |
+| `DisplayTextCentered` | `void DisplayTextCentered(String s)` <br> This method/function displays the text string `s` on the LED matrix. The text is centered on the LED matrix. |
+| `ScrollText` | `void ScrollText(String s, int counter)` <br> This method/function displays the text string `s` on the LED matrix as a scrolling text display. This method/function should be called repeatedly while incrementing the value of `counter` to scroll the text. When the value of `counter` is 0, the text will be just outside the right edge of the LED matrix. |
+| `GetWidth` | `int GetWidth(String s)` <br> Returns the width of the text string `s` in pixels. |
+| `GetScrollWidth` | `int GetScrollWidth(String s)` <br> Returns the total width in pixels the required for stepping the scrolling text string of text string `s` when using `ScrollText`. |
+
 # Class Buttons
 
 Class that simplifies the use of the pushbuttons on the BBGame114 board. 
@@ -65,18 +80,3 @@ Class to generate sound tones through the piezoelectric speaker on the BBGame114
 | `Setup` | `void Setup()` <br> Initializes a `Sound` object. This method/function must be called first. Internally, this method calls the Arduino `pinMode(...,OUTPUT)` function for the pin driving the speaker. Arduino pin D10, which has PWM capability, is used to drive the speaker. |
 | `StartSound` | `void StartSound(byte tone, byte duration, bool noisy = false)` <br> This method/function starts a sound with the PWM output driven at value `tone` and for the number of updates given by `duration`. The flag `noisy` can be set to add a small interruption of the PWM output on every other update. |
 | `Update` | `void Update()` <br> This method/function must be called regularly so that the class can function. |
-
-# Class TextDisplay
-
-Class to write text characters to the LED matrix, with methods/functions to display static or scrolling text.
-
-## Public Methods
-
-| Method | Description |
-| --- | --- |
-| Constructor | `TextDisplay(Display& display)` <br> Constructor that creates and initializes a `TextDisplay` object. The argument `display` is used to pass in a `Display` object through which the text will be drawn. |
-| `DisplayText` | `void DisplayText(String s, int pos = 0)` <br> This method/function displays the text string `s` on the LED matrix starting at column position `pos`. |
-| `DisplayTextCentered` | `void DisplayTextCentered(String s)` <br> This method/function displays the text string `s` on the LED matrix. The text is centered on the LED matrix. |
-| `ScrollText` | `void ScrollText(String s, int counter)` <br> This method/function displays the text string `s` on the LED matrix as a scrolling text display. This method/function should be called repeatedly while incrementing the value of `counter` to scroll the text. When the value of `counter` is 0, the text will be just outside the right edge of the LED matrix. |
-| `GetWidth` | `int GetWidth(String s)` <br> Returns the width of the text string `s` in pixels. |
-| `GetScrollWidth` | `int GetScrollWidth(String s)` <br> Returns the total width in pixels the required for stepping the scrolling text string of text string `s` when using `ScrollText`. |
